@@ -1,0 +1,16 @@
+flutter_native_splash:
+  # Background colors for light and dark mode
+  color: "#FFFFFF"
+  color_dark: "#121212"
+
+  # Reuses the same icon asset so you only ever swap one file
+  image: "assets/branding/icon.png"
+
+  # Required for Android 12+ (uses a centered circular mask)
+  android_12:
+    color: "#FFFFFF"
+    color_dark: "#121212"
+    image: "assets/branding/icon.png"
+
+  # Disable web if you only target mobile (set to true if needed)
+  web: false
