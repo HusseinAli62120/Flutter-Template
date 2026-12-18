@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_learn/pages/home/home.dart';
 import 'package:flutter_learn/theme/dark_mode.dart';
 import 'package:flutter_learn/theme/light_mode.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       theme: lightMode,
       darkTheme: darkMode,
       themeMode: ThemeMode.system,
-      home: Home(),
+      home: const Home(),
     );
   }
 }

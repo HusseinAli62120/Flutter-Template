@@ -1,7 +1,11 @@
+# Uses Flutter's recommended baseline lint rules
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  # Skip generated files so the analyzer doesn't flag auto-generated code
   exclude:
+    - "**/*.g.dart"       # json_serializable, hive_ce, etc.
+    - "**/*.freezed.dart" # freezed generated files
     - build/**
     - android/**
     - ios/**
@@ -9,3 +13,21 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+  errors:
+    # Prevents false-positive warnings on Freezed/JsonKey annotations
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    # Use `const` on widgets/constructors where possible to reduce rebuilds
+    prefer_const_constructors: true
+    # Use `const` for compile-time constant variables
+    prefer_const_declarations: true
+    # Mark local variables `final` if they are never reassigned
+    prefer_final_locals: true
+    # Disallow `print()` in production code (use `debugPrint` or a logger instead)
+    avoid_print: true
+    # Enforce trailing commas so `dart format` formats widget trees cleanly
+    require_trailing_commas: true
+    # Keep imports sorted (dart:, package:, then relative imports)
+    directives_ordering: true
