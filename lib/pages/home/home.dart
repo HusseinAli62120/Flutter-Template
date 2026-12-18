@@ -6,16 +6,16 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Home")),
+      appBar: AppBar(title: const Text("Home")),
       body: Center(
         child: SingleChildScrollView(
           child: Column(
             children: [
               FilledButton(
                 onPressed: () {
-                  print('This is a cool template');
+                  debugPrint('This is a cool template');
                 },
-                child: Text("Click Me!!!"),
+                child: const Text("Click Me!!!"),
               ),
             ],
           ),

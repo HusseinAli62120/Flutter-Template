@@ -1,7 +1,8 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
+// Local storage instance & functions
 class LocalStorageService {
-  // Settings box
+  // Settings box (Theme, language, etc.)
   static const String _settingsBoxName = 'app_settings';
 
   late final Box<dynamic> _settingsBox;
