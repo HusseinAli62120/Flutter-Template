@@ -1,10 +1,11 @@
+import 'package:flutter_learn/core/router/app_router.dart';
 import 'package:flutter_learn/core/storage/local_storage_service.dart';
 import 'package:flutter_learn/core/storage/storage_providers.dart';
-import 'package:flutter_learn/pages/home/home.dart';
 import 'package:flutter_learn/theme/dark_mode.dart';
 import 'package:flutter_learn/theme/light_mode.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() async {
@@ -27,17 +28,18 @@ void main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final GoRouter router = ref.read(routerProvider);
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: lightMode,
       darkTheme: darkMode,
       themeMode: ThemeMode.system,
-      home: const Home(),
+      routerConfig: router,
     );
   }
 }
