@@ -1,3 +1,4 @@
+import 'package:flutter_learn/core/network/network_watchdog.dart';
 import 'package:flutter_learn/core/router/app_router.dart';
 import 'package:flutter_learn/core/storage/local_storage_service.dart';
 import 'package:flutter_learn/core/storage/storage_providers.dart';
@@ -40,6 +41,7 @@ class MyApp extends ConsumerWidget {
       darkTheme: darkMode,
       themeMode: ThemeMode.system,
       routerConfig: router,
+      builder: (context, child) => NetworkWatchdog(child: child!),
     );
   }
 }
