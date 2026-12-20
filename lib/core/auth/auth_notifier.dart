@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter_learn/core/constants/enums/role.dart';
+import 'package:flutter_learn/core/storage/storage_keys.dart';
+import 'package:flutter_learn/core/storage/storage_providers.dart';
 import 'package:flutter_learn/models/auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,12 +13,24 @@ class AuthNotifier extends Notifier<Auth?> {
     return null;
   }
 
-  Future<void> login() async {
-    // Set the refresh token to secure storage and set the auth state
+  Future<void> login({required Map<String, dynamic> user}) async {
+    // Set refresh token
+    await ref
+        .read(secureStorageProvider)
+        .write(StorageKeys.refreshToken, user["refreshToken"]);
+
+    state = Auth(
+      id: user["id"],
+      userName: user["userName"],
+      role: Role.values.byName(user["role"]),
+      accessToken: user["accessToken"],
+    );
   }
 
   Future<void> logout() async {
-    // Clear the refresh token and set the auth state to null
+    // Clear refresh token
+    await ref.read(secureStorageProvider).delete(StorageKeys.refreshToken);
+    state = null;
   }
 }
 
