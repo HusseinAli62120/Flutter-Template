@@ -12,4 +12,18 @@ class Auth {
     required this.role,
     required this.accessToken,
   });
+
+  Auth copyWith({
+    String? id,
+    String? userName,
+    Role? role,
+    String? accessToken,
+  }) {
+    return Auth(
+      id: id ?? this.id,
+      userName: userName ?? this.userName,
+      role: role ?? this.role,
+      accessToken: accessToken ?? this.accessToken,
+    );
+  }
 }

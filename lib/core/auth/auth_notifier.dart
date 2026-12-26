@@ -13,18 +13,26 @@ class AuthNotifier extends Notifier<Auth?> {
     return null;
   }
 
-  Future<void> login({required Map<String, dynamic> user}) async {
+  Future<void> setAuth({
+    required Map<String, dynamic> user,
+    required String accessToken,
+    required String refreshToken,
+  }) async {
     // Set refresh token
     await ref
         .read(secureStorageProvider)
-        .write(StorageKeys.refreshToken, user["refreshToken"]);
+        .write(StorageKeys.refreshToken, refreshToken);
 
     state = Auth(
       id: user["id"],
       userName: user["userName"],
       role: Role.values.byName(user["role"]),
-      accessToken: user["accessToken"],
+      accessToken: accessToken,
     );
+  }
+
+  Future<void> setAccessToken(String accessToken) async {
+    state = state?.copyWith(accessToken: accessToken);
   }
 
   Future<void> logout() async {

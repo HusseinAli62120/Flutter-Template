@@ -9,20 +9,45 @@ class Login extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       body: Center(
-        child: FilledButton(
-          onPressed: () {
-            final AuthNotifier authNotifier = ref.read(authProvider.notifier);
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: .center,
+            children: [
+              FilledButton(
+                onPressed: () {
+                  final AuthNotifier authNotifier = ref.read(
+                    authProvider.notifier,
+                  );
 
-            authNotifier.login(
-              user: {
-                "id": "1",
-                "userName": "User-1",
-                "role": "superAdmin",
-                "accessToken": "accessToken",
-              },
-            );
-          },
-          child: const Text("Login"),
+                  authNotifier.setAuth(
+                    user: {
+                      "id": "1",
+                      "userName": "User-1",
+                      "role": "superAdmin",
+                    },
+                    accessToken: "accessToken",
+                    refreshToken: "refreshToken",
+                  );
+                },
+                child: const Text("Login"),
+              ),
+
+              FilledButton(
+                onPressed: () {
+                  final AuthNotifier authNotifier = ref.read(
+                    authProvider.notifier,
+                  );
+
+                  authNotifier.setAuth(
+                    user: {"id": "1", "userName": "Hono", "role": "superAdmin"},
+                    accessToken: "accessToken",
+                    refreshToken: "refreshToken",
+                  );
+                },
+                child: const Text("Signup"),
+              ),
+            ],
+          ),
         ),
       ),
     );
