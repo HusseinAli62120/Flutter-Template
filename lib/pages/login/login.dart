@@ -1,6 +1,6 @@
-import 'package:flutter_learn/core/auth/auth_notifier.dart';
-import 'package:flutter_learn/l10n/locale_notifer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/auth/auth_notifier.dart';
+import 'package:flutter_template/l10n/locale_notifer.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Login extends ConsumerWidget {

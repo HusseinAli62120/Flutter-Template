@@ -1,10 +1,10 @@
-import 'package:flutter_learn/core/auth/auth_notifier.dart';
-import 'package:flutter_learn/core/router/app_router.dart';
-import 'package:flutter_learn/core/router/app_routes.dart';
-import 'package:flutter_learn/core/storage/secure_storage_service.dart';
-import 'package:flutter_learn/core/storage/storage_keys.dart';
-import 'package:flutter_learn/core/storage/storage_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/auth/auth_notifier.dart';
+import 'package:flutter_template/core/router/app_router.dart';
+import 'package:flutter_template/core/router/app_routes.dart';
+import 'package:flutter_template/core/storage/secure_storage_service.dart';
+import 'package:flutter_template/core/storage/storage_keys.dart';
+import 'package:flutter_template/core/storage/storage_providers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,7 +30,7 @@ Future<String?> requireAuth(
       final refreshToken = await secureStorage.read(StorageKeys.refreshToken);
 
       if (refreshToken != null && refreshToken.isNotEmpty) {
-        // TODO (Phase 5): Call POST /refresh via Dio with `refreshToken`.
+        // TODO: Call POST /refresh via Dio with `refreshToken`.
         // If valid: save new token & call ref.read(authProvider.notifier).setAuth(...)
         // If invalid/failed: delete refreshToken from secureStorage
 

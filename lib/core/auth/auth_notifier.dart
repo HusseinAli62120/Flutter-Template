@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter_learn/core/constants/enums/role.dart';
-import 'package:flutter_learn/core/storage/storage_keys.dart';
-import 'package:flutter_learn/core/storage/storage_providers.dart';
-import 'package:flutter_learn/models/auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/constants/enums/role.dart';
+import 'package:flutter_template/core/storage/storage_keys.dart';
+import 'package:flutter_template/core/storage/storage_providers.dart';
+import 'package:flutter_template/models/auth.dart';
 
 class AuthNotifier extends Notifier<Auth?> {
   @override

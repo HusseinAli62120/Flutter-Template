@@ -1,6 +1,6 @@
-import 'package:flutter_learn/core/storage/storage_keys.dart';
-import 'package:flutter_learn/core/storage/storage_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/storage/storage_keys.dart';
+import 'package:flutter_template/core/storage/storage_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ThemeModeNotifier extends Notifier<ThemeMode> {

@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter_learn/core/constants/enums/network_status.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/constants/enums/network_status.dart';
 
 final networkStatusProvider = StreamProvider<NetworkStatus>((ref) async* {
   final connectivity = Connectivity();

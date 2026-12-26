@@ -1,9 +1,9 @@
-import 'package:flutter_learn/core/auth/auth_notifier.dart';
-import 'package:flutter_learn/core/router/require_auth.dart';
-import 'package:flutter_learn/models/auth.dart';
-import 'package:flutter_learn/pages/home/home.dart';
-import 'package:flutter_learn/pages/login/login.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/auth/auth_notifier.dart';
+import 'package:flutter_template/core/router/require_auth.dart';
+import 'package:flutter_template/models/auth.dart';
+import 'package:flutter_template/pages/home/home.dart';
+import 'package:flutter_template/pages/login/login.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 

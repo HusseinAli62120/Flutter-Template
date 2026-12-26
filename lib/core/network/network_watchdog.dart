@@ -1,6 +1,6 @@
 // lib/core/network/network_watchdog.dart
-import 'package:flutter_learn/core/constants/enums/network_status.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/constants/enums/network_status.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'connectivity_provider.dart';
