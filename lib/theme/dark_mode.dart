@@ -1,10 +1,13 @@
+import 'package:flutter_learn/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
+
+const AppColors _appColors = AppColors.dark;
 
 ThemeData darkMode = ThemeData(
   brightness: Brightness.dark,
   colorScheme: ColorScheme.dark(
     brightness: Brightness.dark,
-    primary: Colors.grey.shade900,
-    onPrimary: Colors.white,
+    primary: _appColors.background,
+    onPrimary: _appColors.foreground,
   ),
 );

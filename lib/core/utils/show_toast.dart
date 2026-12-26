@@ -1,3 +1,4 @@
+import 'package:flutter_learn/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
 
@@ -8,6 +9,7 @@ void showToast({
   Duration duration = const Duration(seconds: 3),
   ToastificationStyle? style,
 }) {
+  const AppColors appColors = AppColors.light;
   toastification.show(
     type: type,
     style: style ?? ToastificationStyle.minimal,
@@ -16,7 +18,7 @@ void showToast({
     description: RichText(
       text: TextSpan(
         text: description,
-        style: const TextStyle(color: Colors.black),
+        style: TextStyle(color: appColors.cardForeground),
       ),
     ),
     alignment: Alignment.topCenter,
@@ -27,9 +29,8 @@ void showToast({
     },
     icon: const Icon(Icons.check),
     showIcon: true, // show or hide the icon
-    primaryColor: Colors.green,
-    backgroundColor: Colors.white,
-    foregroundColor: Colors.black,
+    backgroundColor: appColors.card,
+    foregroundColor: appColors.cardForeground,
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
     margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
     borderRadius: BorderRadius.circular(12),
