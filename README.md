@@ -82,6 +82,11 @@ flutter build ios --release --obfuscate --split-debug-info=build/app/outputs/sym
 
 ## Useful Scripts
 
+> **Before pushing:** Run formatting, static analysis, and the full test suite to match CI:
+> ```bash
+> dart format --output=none --set-exit-if-changed . && flutter analyze && flutter test
+> ```
+
 ```bash
 # Regenerate localization files after editing .arb files
 flutter gen-l10n
