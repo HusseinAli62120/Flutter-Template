@@ -1,6 +1,8 @@
 import 'package:flutter_learn/core/auth/auth_notifier.dart';
+import 'package:flutter_learn/core/utils/show_toast.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:toastification/toastification.dart';
 
 class Home extends ConsumerWidget {
   const Home({super.key});
@@ -34,6 +36,21 @@ class Home extends ConsumerWidget {
                   await authNotifier.logout();
                 },
                 child: const Text("Logout"),
+              ),
+
+              FilledButton(
+                style: const ButtonStyle(
+                  backgroundColor: WidgetStatePropertyAll(Colors.greenAccent),
+                ),
+                onPressed: () {
+                  showToast(
+                    title: "Success",
+                    description: "This is a success toast",
+                    type: ToastificationType.success,
+                    duration: const Duration(seconds: 3),
+                  );
+                },
+                child: const Text("Show toast"),
               ),
             ],
           ),
