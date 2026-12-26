@@ -1,5 +1,6 @@
 import 'package:flutter_learn/core/auth/auth_notifier.dart';
 import 'package:flutter_learn/core/utils/show_toast.dart';
+import 'package:flutter_learn/l10n/locale_notifer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
@@ -10,18 +11,26 @@ class Home extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.read(authProvider);
+
+    final LocaleNotifier langNotifier = ref.read(localeProvider.notifier);
     return Scaffold(
-      appBar: AppBar(title: const Text("Home")),
+      appBar: AppBar(title: Text(context.l10n.appTitle)),
       body: Center(
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Text(auth!.userName),
+              Text(context.l10n.welcomeUser(auth!.userName)),
               FilledButton(
                 onPressed: () {
-                  debugPrint('This is a cool template');
+                  if (context.l10n.localeName == 'ar') {
+                    langNotifier.setLocale(const Locale('en'));
+                  } else {
+                    langNotifier.setLocale(const Locale('ar'));
+                  }
                 },
-                child: const Text("Click Me!!!"),
+                child: Text(
+                  context.l10n.localeName == 'ar' ? 'English' : 'العربية',
+                ),
               ),
 
               FilledButton(
@@ -35,7 +44,7 @@ class Home extends ConsumerWidget {
 
                   await authNotifier.logout();
                 },
-                child: const Text("Logout"),
+                child: Text(context.l10n.logout),
               ),
 
               FilledButton(
@@ -50,7 +59,7 @@ class Home extends ConsumerWidget {
                     duration: const Duration(seconds: 3),
                   );
                 },
-                child: const Text("Show toast"),
+                child: Text(context.l10n.showToast),
               ),
             ],
           ),

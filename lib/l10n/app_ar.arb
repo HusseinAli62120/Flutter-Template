@@ -1,0 +1,12 @@
+{
+    "@@locale": "ar",
+    "appTitle": "قالب فلاتر",
+    "welcomeUser": "مرحباً، {username}",
+    "login": "تسجيل الدخول",
+    "signup": "تسجيل حساب جديد",
+    "logout": "تسجيل الخروج",
+    "noNetwork": "لا يوجد اتصال بالشبكة",
+    "noInternet": "متصل، لكن لا يوجد وصول للإنترنت",
+    "language": "العربية",
+    "showToast": "عرض رسالة"
+}

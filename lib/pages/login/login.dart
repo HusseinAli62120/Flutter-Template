@@ -1,4 +1,5 @@
 import 'package:flutter_learn/core/auth/auth_notifier.dart';
+import 'package:flutter_learn/l10n/locale_notifer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,7 +30,7 @@ class Login extends ConsumerWidget {
                     refreshToken: "refreshToken",
                   );
                 },
-                child: const Text("Login"),
+                child: Text(context.l10n.login),
               ),
 
               FilledButton(
@@ -44,7 +45,7 @@ class Login extends ConsumerWidget {
                     refreshToken: "refreshToken",
                   );
                 },
-                child: const Text("Signup"),
+                child: Text(context.l10n.signup),
               ),
             ],
           ),

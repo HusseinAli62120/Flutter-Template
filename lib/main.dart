@@ -2,6 +2,7 @@ import 'package:flutter_learn/core/network/network_watchdog.dart';
 import 'package:flutter_learn/core/router/app_router.dart';
 import 'package:flutter_learn/core/storage/local_storage_service.dart';
 import 'package:flutter_learn/core/storage/storage_providers.dart';
+import 'package:flutter_learn/l10n/locale_notifer.dart';
 import 'package:flutter_learn/theme/dark_mode.dart';
 import 'package:flutter_learn/theme/light_mode.dart';
 import 'package:flutter_learn/theme/theme_notifier.dart';
@@ -10,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
+
+import 'l10n/app_localizations.dart';
 
 void main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -36,9 +39,10 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Router & theme definitions
+    // Router, locale & theme definitions
     final GoRouter router = ref.read(routerProvider);
     final ThemeMode themeMode = ref.watch(themeModeProvider);
+    final Locale? locale = ref.watch(localeProvider);
 
     return ToastificationWrapper(
       child: MaterialApp.router(
@@ -48,6 +52,12 @@ class MyApp extends ConsumerWidget {
         themeMode: themeMode,
         routerConfig: router,
         builder: (context, child) => NetworkWatchdog(child: child!),
+        locale: locale,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
       ),
     );
   }
